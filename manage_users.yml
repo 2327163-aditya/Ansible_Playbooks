@@ -1,0 +1,29 @@
+---
+- name: Manage users and groups
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: Create a group
+      group:
+        name: developers
+        state: present
+
+    - name: Create a user and add to group
+      user:
+        name: alice
+        comment: "Alice Developer Account"
+        uid: 1050
+        group: developers
+        shell: /bin/bash
+        state: present
+
+    - name: Create another user with multiple groups
+      user:
+        name: bob
+        comment: "Bob Admin Account"
+        groups: "developers,wheel"
+        append: yes
+        shell: /bin/bash
+        state: present
+

@@ -1,0 +1,35 @@
+---
+- name: Demonstrate loops and conditionals
+  hosts: all
+  become: yes
+
+  vars:
+    packages:
+      - git
+
+  tasks:
+    - name: Install multiple packages using a loop
+      yum:
+        name: "{{ item }}"
+        state: present
+      loop: "{{ packages }}"
+      when: ansible_os_family == "RedHat"
+
+    - name: Install multiple packages using a loop
+      apt:
+        name: "{{ item }}"
+        state: present
+        update_cache: yes
+      loop: "{{ packages }}"
+      when: ansible_os_family == "Debian"
+
+    - name: Create users conditionally
+      user:
+        name: "{{ item.name }}"
+        shell: /bin/bash
+        state: present
+      loop:
+        - { name: "alice" }
+        - { name: "bob" }
+      when: inventory_hostname == "webservers"
+

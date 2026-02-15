@@ -1,0 +1,23 @@
+---
+- name: Manage httpd service
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: Ensure httpd is installed
+      yum:
+        name: httpd
+        state: present
+      when: ansible_os_family == "RedHat"
+
+    - name: Start httpd service
+      service:
+        name: httpd
+        state: started
+        enabled: yes
+
+    - name: Stop httpd service
+      service:
+        name: httpd
+        state: stopped
+

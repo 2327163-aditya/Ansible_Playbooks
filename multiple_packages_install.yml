@@ -1,0 +1,27 @@
+---
+- name: Install multiple packages
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: Install packages on Debian/Ubuntu
+      apt:
+        name:
+          - git
+          - curl
+          - vim
+          - htop
+        state: present
+        update_cache: yes
+      when: ansible_os_family == "Debian"
+
+    - name: Install packages on RedHat/CentOS
+      yum:
+        name:
+          - git
+          - curl
+          - vim
+          - htop
+        state: present
+      when: ansible_os_family == "RedHat"
+
